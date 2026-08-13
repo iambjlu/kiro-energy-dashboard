@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Frontend quality review",
+      "trigger": "PostFileSave",
+      "description": "自動檢查前端代碼（HTML、CSS、JavaScript）的品質，檢查結構、規範和正確性，提供反饋和改進建議",
+      "matcher": "\\.(html|css|js)$",
+      "action": {
+        "type": "agent",
+        "prompt": "Review the HTML、CSS and JavaScript code for quality issues. Check for proper HTML structure, CSS naming conventions, JavaScript correctness, and auto-fix patterns or run checks. Provide feedback and suggestions for improvements, do not automatically make changes to the code unless absolutely necessary, and do not execute the next task. Check: [1]. HTML structure [2]. CSS rules [3]. JavaScript correctness [4]. Performance optimization suggestions [5]. Accessibility compliance. Provide a summary of findings and recommendations."
+      }
+    }
+  ]
+}
