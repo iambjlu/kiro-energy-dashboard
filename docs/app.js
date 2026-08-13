@@ -3,11 +3,50 @@
  * 主要模組：資料處理、圖表生成、UI 更新
  * 
  * 架構：
+ * - BrowserCompat: 瀏覽器相容性檢查
  * - EnergyData: 模擬資料定義
  * - DataProcessor: 資料處理和驗證
  * - ChartRenderer: SVG 圖表生成
  * - UIController: UI 更新控制
  */
+
+// ============================================
+// 瀏覽器相容性檢查
+// ============================================
+const BrowserCompat = {
+    /**
+     * 檢查 SVG 支援
+     */
+    supportsSVG: function() {
+        return !!document.createElementNS && !!document.createElementNS('http://www.w3.org/2000/svg', 'svg').createSVGRect;
+    },
+
+    /**
+     * 檢查 requestAnimationFrame 支援
+     */
+    supportsRAF: function() {
+        return !!(window.requestAnimationFrame || window.webkitRequestAnimationFrame || window.mozRequestAnimationFrame);
+    },
+
+    /**
+     * 取得 requestAnimationFrame 函數
+     */
+    getRAF: function() {
+        return window.requestAnimationFrame || window.webkitRequestAnimationFrame || window.mozRequestAnimationFrame || function(cb) {
+            return setTimeout(cb, 1000 / 60);
+        };
+    },
+
+    /**
+     * 驗證瀏覽器相容性
+     */
+    validate: function() {
+        if (!this.supportsSVG()) {
+            console.warn('SVG not supported, charts may not render properly');
+        }
+        return true;
+    }
+};
 
 // ============================================
 // 資料模組 - 模擬資料定義
@@ -119,12 +158,12 @@ const DataProcessor = {
 const ChartRenderer = {
     // SVG 顏色配置
     colors: {
-        line: '#2196F3',
-        bar: '#FF9800',
+        line: '#1565c0',
+        bar: '#f57c00',
         axis: '#424242',
         grid: '#e0e0e0',
         text: '#757575',
-        point: '#2196F3'
+        point: '#1565c0'
     },
 
     /**
@@ -135,7 +174,7 @@ const ChartRenderer = {
         if (!container) return;
 
         try {
-            const width = container.offsetWidth || 600;
+            const width = Math.max(container.offsetWidth || 600, 300);
             const height = 300;
             const padding = 40;
             const chartWidth = width - 2 * padding;
@@ -153,6 +192,8 @@ const ChartRenderer = {
             svg.setAttribute('aria-label', '過去七天用電趨勢圖表');
             svg.style.display = 'block';
             svg.style.margin = '0 auto';
+            svg.style.maxWidth = '100%';
+            svg.style.height = 'auto';
 
             const data = EnergyData.weekly;
             const maxUsage = DataProcessor.getMaxValue(data, 'usage');
@@ -281,7 +322,7 @@ const ChartRenderer = {
         if (!container) return;
 
         try {
-            const width = container.offsetWidth || 600;
+            const width = Math.max(container.offsetWidth || 600, 300);
             const height = 300;
             const padding = 40;
             const chartWidth = width - 2 * padding;
@@ -299,6 +340,8 @@ const ChartRenderer = {
             svg.setAttribute('aria-label', '一天各時段用電分佈圖表');
             svg.style.display = 'block';
             svg.style.margin = '0 auto';
+            svg.style.maxWidth = '100%';
+            svg.style.height = 'auto';
 
             const data = EnergyData.hourly;
             const maxUsage = DataProcessor.getMaxValue(data, 'usage');
@@ -343,14 +386,6 @@ const ChartRenderer = {
                 const barHeight = (item.usage / maxUsage) * chartHeight;
                 const x = padding + index * barSpacing + (barSpacing - barWidth) / 2;
                 const y = height - padding - barHeight;
-
-                // 漸變色填充
-                const gradientId = `gradient-${index}`;
-                const gradient = document.createElementNS('http://www.w3.org/2000/svg', 'defs');
-                if (index === 0) {
-                    const defs = document.createElementNS('http://www.w3.org/2000/svg', 'defs');
-                    svg.appendChild(defs);
-                }
 
                 const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
                 rect.setAttribute('x', x);
@@ -452,6 +487,9 @@ const UIController = {
      * 初始化應用程式
      */
     initialize: function() {
+        // 驗證瀏覽器相容性
+        BrowserCompat.validate();
+
         // 驗證資料
         if (!DataProcessor.validateData(EnergyData)) {
             console.error('Invalid energy data');
@@ -472,6 +510,17 @@ const UIController = {
                 this.renderAllCharts();
             }, 150);
         });
+
+        // 性能監測
+        if (window.performance && window.performance.timing) {
+            window.addEventListener('load', () => {
+                setTimeout(() => {
+                    const timing = window.performance.timing;
+                    const loadTime = timing.loadEventEnd - timing.navigationStart;
+                    console.info(`Page load time: ${loadTime}ms`);
+                }, 0);
+            });
+        }
     }
 };
 

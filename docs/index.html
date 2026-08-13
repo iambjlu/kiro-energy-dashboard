@@ -9,7 +9,7 @@
 </head>
 <body>
     <!-- Header -->
-    <header class="header">
+    <header class="header" role="banner">
         <div class="container">
             <h1 class="header-title">能源儀表板</h1>
             <p class="header-subtitle">實時監測您的能源消耗與效率</p>
@@ -17,66 +17,66 @@
     </header>
 
     <!-- Main Content -->
-    <main class="main-content">
+    <main class="main-content" role="main">
         <div class="container">
             <!-- Dashboard Cards Section -->
-            <section class="dashboard-cards">
-                <div class="card">
-                    <div class="card-icon">⚡</div>
+            <section class="dashboard-cards" aria-label="能源統計卡片">
+                <div class="card" role="article" aria-label="今日用電統計">
+                    <div class="card-icon" aria-hidden="true">⚡</div>
                     <h3 class="card-title">今日用電</h3>
-                    <div class="card-value" id="today-usage">-</div>
+                    <div class="card-value" id="today-usage" aria-live="polite">-</div>
                     <p class="card-unit">kWh</p>
                 </div>
 
-                <div class="card">
-                    <div class="card-icon">📊</div>
+                <div class="card" role="article" aria-label="本週用電統計">
+                    <div class="card-icon" aria-hidden="true">📊</div>
                     <h3 class="card-title">本週用電</h3>
-                    <div class="card-value" id="weekly-usage">-</div>
+                    <div class="card-value" id="weekly-usage" aria-live="polite">-</div>
                     <p class="card-unit">kWh</p>
                 </div>
 
-                <div class="card">
-                    <div class="card-icon">📈</div>
+                <div class="card" role="article" aria-label="月均用電統計">
+                    <div class="card-icon" aria-hidden="true">📈</div>
                     <h3 class="card-title">月均用電</h3>
-                    <div class="card-value" id="monthly-avg">-</div>
+                    <div class="card-value" id="monthly-avg" aria-live="polite">-</div>
                     <p class="card-unit">kWh</p>
                 </div>
 
-                <div class="card">
-                    <div class="card-icon">✅</div>
+                <div class="card" role="article" aria-label="效率指數統計">
+                    <div class="card-icon" aria-hidden="true">✅</div>
                     <h3 class="card-title">效率指數</h3>
-                    <div class="card-value" id="efficiency">-</div>
+                    <div class="card-value" id="efficiency" aria-live="polite">-</div>
                     <p class="card-unit">%</p>
                 </div>
             </section>
 
             <!-- Charts Section -->
-            <section class="charts-section">
+            <section class="charts-section" aria-label="能源使用圖表">
                 <div class="chart-container">
                     <h2 class="chart-title">週趨勢圖</h2>
-                    <div id="trend-chart"></div>
+                    <div id="trend-chart" role="img" aria-label="過去七天用電趨勢折線圖"></div>
                 </div>
 
                 <div class="chart-container">
                     <h2 class="chart-title">時段分佈圖</h2>
-                    <div id="distribution-chart"></div>
+                    <div id="distribution-chart" role="img" aria-label="一天各時段用電分佈長條圖"></div>
                 </div>
             </section>
 
             <!-- Recommendations Section -->
-            <section class="recommendations-section">
+            <section class="recommendations-section" aria-label="節能建議區">
                 <h2 class="section-title">節能建議</h2>
-                <div class="recommendations-list">
-                    <div class="recommendation-item">
-                        <span class="recommendation-icon">💡</span>
+                <div class="recommendations-list" role="list">
+                    <div class="recommendation-item" role="listitem">
+                        <span class="recommendation-icon" aria-hidden="true">💡</span>
                         <p>在高峰時段（18:00-22:00）減少不必要的電力消耗</p>
                     </div>
-                    <div class="recommendation-item">
-                        <span class="recommendation-icon">🌙</span>
+                    <div class="recommendation-item" role="listitem">
+                        <span class="recommendation-icon" aria-hidden="true">🌙</span>
                         <p>在夜間時段啟用節電模式，建議設置定時器自動控制</p>
                     </div>
-                    <div class="recommendation-item">
-                        <span class="recommendation-icon">❄️</span>
+                    <div class="recommendation-item" role="listitem">
+                        <span class="recommendation-icon" aria-hidden="true">❄️</span>
                         <p>定期檢查冷氣設定，保持在環保溫度 26-28°C</p>
                     </div>
                 </div>
@@ -85,7 +85,7 @@
     </main>
 
     <!-- Footer -->
-    <footer class="footer">
+    <footer class="footer" role="contentinfo">
         <div class="container">
             <p>&copy; 2024 能源監控系統. 版權所有。</p>
         </div>
