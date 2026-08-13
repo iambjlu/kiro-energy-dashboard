@@ -1,4 +1,56 @@
 /* ============================================
+   CSS 變數 - 色彩系統
+   ============================================ */
+:root {
+    /* 主色調 */
+    --color-primary: #2e7d32;
+    --color-primary-light: #4caf50;
+    --color-primary-lighter: #81c784;
+    --color-primary-dark: #1b5e20;
+    
+    /* 輔助色 */
+    --color-accent: #ff9800;
+    --color-accent-light: #ffb74d;
+    --color-accent-dark: #e65100;
+    
+    /* 中性色 */
+    --color-bg-main: #f5f5f5;
+    --color-bg-card: #ffffff;
+    --color-text-primary: #212121;
+    --color-text-secondary: #757575;
+    --color-text-light: #999999;
+    --color-border: #e0e0e0;
+    
+    /* 圖表色 */
+    --color-chart-line: #2196f3;
+    --color-chart-bar: #ff9800;
+    
+    /* 間距 */
+    --spacing-xs: 8px;
+    --spacing-sm: 12px;
+    --spacing-md: 16px;
+    --spacing-lg: 24px;
+    --spacing-xl: 32px;
+    --spacing-2xl: 48px;
+    
+    /* 圓角 */
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    
+    /* 陰影 */
+    --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.08);
+    --shadow-md: 0 2px 8px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 4px 16px rgba(0, 0, 0, 0.15);
+    --shadow-xl: 0 8px 24px rgba(0, 0, 0, 0.12);
+    
+    /* 過渡 */
+    --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-normal: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-slow: 500ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ============================================
    CSS Reset & Normalization
    ============================================ */
 * {
@@ -14,8 +66,8 @@ html {
 
 body {
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-    background-color: #f5f5f5;
-    color: #212121;
+    background-color: var(--color-bg-main);
+    color: var(--color-text-primary);
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -36,36 +88,39 @@ p {
 .container {
     max-width: 1200px;
     margin: 0 auto;
-    padding: 0 24px;
+    padding: 0 var(--spacing-lg);
 }
 
 /* ============================================
    Header
    ============================================ */
 .header {
-    background: linear-gradient(135deg, #2e7d32 0%, #4caf50 100%);
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-light) 100%);
     color: white;
-    padding: 48px 0;
+    padding: var(--spacing-2xl) 0;
     text-align: center;
+    box-shadow: var(--shadow-md);
 }
 
 .header-title {
     font-size: 2.5rem;
     font-weight: 700;
-    margin-bottom: 8px;
+    margin-bottom: var(--spacing-xs);
+    letter-spacing: -0.5px;
 }
 
 .header-subtitle {
     font-size: 1.1rem;
     font-weight: 400;
     opacity: 0.95;
+    letter-spacing: 0.3px;
 }
 
 /* ============================================
    Main Content
    ============================================ */
 .main-content {
-    padding: 48px 0;
+    padding: var(--spacing-2xl) 0;
 }
 
 /* ============================================
@@ -74,50 +129,91 @@ p {
 .dashboard-cards {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 24px;
-    margin-bottom: 48px;
+    gap: var(--spacing-lg);
+    margin-bottom: var(--spacing-2xl);
 }
 
 .card {
-    background: white;
-    border-radius: 12px;
-    padding: 24px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    background: var(--color-bg-card);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-lg);
+    box-shadow: var(--shadow-md);
     text-align: center;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    transition: all var(--transition-normal);
     min-height: 140px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid transparent;
 }
 
+/* 卡片懸停效果 */
 .card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--color-primary-light);
+}
+
+/* 卡片焦點狀態 (可訪問性) */
+.card:focus-within {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+/* 卡片背景亮點效果 */
+.card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.3) 0%, transparent 100%);
+    opacity: 0;
+    transition: opacity var(--transition-normal);
+    pointer-events: none;
+}
+
+.card:hover::before {
+    opacity: 1;
 }
 
 .card-icon {
     font-size: 2.5rem;
-    margin-bottom: 12px;
+    margin-bottom: var(--spacing-md);
+    animation: floatIcon var(--transition-slow) ease-in-out infinite;
+}
+
+.card:hover .card-icon {
+    animation: floatIcon-hover var(--transition-normal) ease-in-out;
 }
 
 .card-title {
     font-size: 0.95rem;
-    color: #757575;
+    color: var(--color-text-secondary);
     font-weight: 500;
-    margin-bottom: 8px;
+    margin-bottom: var(--spacing-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
 }
 
 .card-value {
     font-size: 2rem;
     font-weight: 700;
-    color: #2e7d32;
+    color: var(--color-primary);
     margin-bottom: 4px;
+    transition: color var(--transition-fast);
+}
+
+.card:hover .card-value {
+    color: var(--color-primary-dark);
 }
 
 .card-unit {
     font-size: 0.85rem;
-    color: #999;
+    color: var(--color-text-light);
     font-weight: 400;
 }
 
@@ -127,22 +223,30 @@ p {
 .charts-section {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 32px;
-    margin-bottom: 48px;
+    gap: var(--spacing-xl);
+    margin-bottom: var(--spacing-2xl);
 }
 
 .chart-container {
-    background: white;
-    border-radius: 12px;
-    padding: 32px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    background: var(--color-bg-card);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-xl);
+    box-shadow: var(--shadow-md);
+    transition: all var(--transition-normal);
+    border: 1px solid var(--color-border);
+}
+
+.chart-container:hover {
+    box-shadow: var(--shadow-lg);
+    border-color: var(--color-primary-light);
 }
 
 .chart-title {
     font-size: 1.3rem;
-    color: #212121;
-    margin-bottom: 24px;
+    color: var(--color-text-primary);
+    margin-bottom: var(--spacing-lg);
     font-weight: 600;
+    letter-spacing: -0.3px;
 }
 
 #trend-chart,
@@ -152,70 +256,176 @@ p {
     display: flex;
     align-items: center;
     justify-content: center;
-    background-color: #fafafa;
-    border-radius: 8px;
-    color: #999;
+    background: linear-gradient(135deg, #fafafa 0%, #f5f5f5 100%);
+    border-radius: var(--radius-md);
+    color: var(--color-text-secondary);
     font-size: 0.95rem;
+    animation: chartFadeIn var(--transition-slow) ease-out;
+}
+
+/* SVG 圖表樣式 */
+#trend-chart svg,
+#distribution-chart svg {
+    animation: chartZoom var(--transition-slow) ease-out;
 }
 
 /* ============================================
    Recommendations Section
    ============================================ */
 .recommendations-section {
-    background: white;
-    border-radius: 12px;
-    padding: 32px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    background: var(--color-bg-card);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-xl);
+    box-shadow: var(--shadow-md);
+    border: 1px solid var(--color-border);
 }
 
 .section-title {
     font-size: 1.3rem;
-    color: #212121;
-    margin-bottom: 24px;
+    color: var(--color-text-primary);
+    margin-bottom: var(--spacing-lg);
     font-weight: 600;
+    letter-spacing: -0.3px;
 }
 
 .recommendations-list {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 16px;
+    gap: var(--spacing-md);
 }
 
 .recommendation-item {
     display: flex;
     align-items: flex-start;
-    gap: 16px;
-    padding: 16px;
-    background-color: #f5f5f5;
-    border-radius: 8px;
-    border-left: 4px solid #4caf50;
+    gap: var(--spacing-md);
+    padding: var(--spacing-md);
+    background: linear-gradient(135deg, rgba(76, 175, 80, 0.05) 0%, rgba(129, 199, 132, 0.05) 100%);
+    border-radius: var(--radius-md);
+    border-left: 4px solid var(--color-primary-light);
+    transition: all var(--transition-normal);
+    position: relative;
+    overflow: hidden;
+}
+
+.recommendation-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.3) 0%, transparent 100%);
+    opacity: 0;
+    transition: opacity var(--transition-normal);
+    pointer-events: none;
+}
+
+.recommendation-item:hover {
+    transform: translateX(4px);
+    box-shadow: var(--shadow-sm);
+}
+
+.recommendation-item:hover::before {
+    opacity: 1;
 }
 
 .recommendation-icon {
     font-size: 1.5rem;
     flex-shrink: 0;
+    animation: bounceIcon var(--transition-slow) ease-in-out infinite;
+}
+
+.recommendation-item:hover .recommendation-icon {
+    animation: bounceIcon-hover var(--transition-normal) ease-in-out;
 }
 
 .recommendation-item p {
     margin: 0;
     font-size: 0.95rem;
-    color: #424242;
+    color: var(--color-text-primary);
+    font-weight: 500;
 }
 
 /* ============================================
    Footer
    ============================================ */
 .footer {
-    background-color: #212121;
+    background: linear-gradient(135deg, var(--color-text-primary) 0%, #424242 100%);
     color: white;
     text-align: center;
-    padding: 24px 0;
-    margin-top: 48px;
+    padding: var(--spacing-lg) 0;
+    margin-top: var(--spacing-2xl);
     font-size: 0.9rem;
+    box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.1);
 }
 
 .footer p {
     margin: 0;
+    opacity: 0.9;
+}
+
+/* ============================================
+   Keyframe 動畫定義
+   ============================================ */
+
+/* 卡片圖示浮動效果 */
+@keyframes floatIcon {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+@keyframes floatIcon-hover {
+    0%, 100% {
+        transform: translateY(-4px);
+    }
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+/* 建議項目圖示彈跳效果 */
+@keyframes bounceIcon {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+}
+
+@keyframes bounceIcon-hover {
+    0%, 100% {
+        transform: scale(1.1);
+    }
+    50% {
+        transform: scale(1.2);
+    }
+}
+
+/* 圖表淡入效果 */
+@keyframes chartFadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* 圖表縮放進入效果 */
+@keyframes chartZoom {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
 }
 
 /* ============================================
@@ -225,7 +435,7 @@ p {
 /* Tablet (480px - 768px) */
 @media (max-width: 768px) {
     .container {
-        padding: 0 20px;
+        padding: 0 var(--spacing-md);
     }
 
     .header-title {
@@ -237,27 +447,27 @@ p {
     }
 
     .main-content {
-        padding: 32px 0;
+        padding: var(--spacing-xl) 0;
     }
 
     .dashboard-cards {
         grid-template-columns: repeat(2, 1fr);
-        gap: 16px;
-        margin-bottom: 32px;
+        gap: var(--spacing-md);
+        margin-bottom: var(--spacing-xl);
     }
 
     .charts-section {
         grid-template-columns: 1fr;
-        gap: 24px;
-        margin-bottom: 32px;
+        gap: var(--spacing-lg);
+        margin-bottom: var(--spacing-xl);
     }
 
     .chart-container {
-        padding: 24px;
+        padding: var(--spacing-lg);
     }
 
     .recommendations-section {
-        padding: 24px;
+        padding: var(--spacing-lg);
     }
 
     .recommendations-list {
@@ -268,7 +478,7 @@ p {
 /* Mobile (< 480px) */
 @media (max-width: 480px) {
     .container {
-        padding: 0 16px;
+        padding: 0 var(--spacing-sm);
     }
 
     html {
@@ -276,7 +486,7 @@ p {
     }
 
     .header {
-        padding: 32px 0;
+        padding: var(--spacing-xl) 0;
     }
 
     .header-title {
@@ -288,17 +498,17 @@ p {
     }
 
     .main-content {
-        padding: 24px 0;
+        padding: var(--spacing-lg) 0;
     }
 
     .dashboard-cards {
         grid-template-columns: 1fr;
-        gap: 12px;
-        margin-bottom: 24px;
+        gap: var(--spacing-sm);
+        margin-bottom: var(--spacing-lg);
     }
 
     .card {
-        padding: 16px;
+        padding: var(--spacing-md);
         min-height: 120px;
     }
 
@@ -311,12 +521,12 @@ p {
     }
 
     .charts-section {
-        gap: 16px;
-        margin-bottom: 24px;
+        gap: var(--spacing-md);
+        margin-bottom: var(--spacing-lg);
     }
 
     .chart-container {
-        padding: 16px;
+        padding: var(--spacing-md);
     }
 
     #trend-chart,
@@ -326,30 +536,82 @@ p {
 
     .chart-title {
         font-size: 1.1rem;
-        margin-bottom: 16px;
+        margin-bottom: var(--spacing-md);
     }
 
     .recommendations-section {
-        padding: 16px;
+        padding: var(--spacing-md);
     }
 
     .section-title {
         font-size: 1.1rem;
-        margin-bottom: 16px;
+        margin-bottom: var(--spacing-md);
     }
 
     .recommendations-list {
-        gap: 12px;
+        gap: var(--spacing-sm);
     }
 
     .recommendation-item {
-        padding: 12px;
-        gap: 12px;
+        padding: var(--spacing-sm);
+        gap: var(--spacing-sm);
     }
 
     .footer {
-        padding: 16px 0;
-        margin-top: 24px;
+        padding: var(--spacing-md) 0;
+        margin-top: var(--spacing-lg);
+    }
+}
+
+/* ============================================
+   高對比模式支援 (可訪問性)
+   ============================================ */
+@media (prefers-contrast: more) {
+    .card {
+        border: 2px solid var(--color-primary);
+    }
+
+    .chart-container,
+    .recommendations-section {
+        border: 2px solid var(--color-border);
+    }
+
+    .card-title {
+        font-weight: 600;
+    }
+}
+
+/* ============================================
+   減少動畫模式 (可訪問性)
+   ============================================ */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* ============================================
+   暗黑模式支援 (選擇性)
+   ============================================ */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --color-bg-main: #121212;
+        --color-bg-card: #1e1e1e;
+        --color-text-primary: #e0e0e0;
+        --color-text-secondary: #b0b0b0;
+        --color-text-light: #808080;
+        --color-border: #303030;
+    }
+
+    #trend-chart,
+    #distribution-chart {
+        background: linear-gradient(135deg, #2a2a2a 0%, #1f1f1f 100%);
+    }
+
+    .recommendation-item {
+        background: linear-gradient(135deg, rgba(76, 175, 80, 0.1) 0%, rgba(129, 199, 132, 0.1) 100%);
     }
 }
 
@@ -368,5 +630,13 @@ p {
     .chart-container,
     .recommendations-section {
         page-break-inside: avoid;
+        box-shadow: none;
+        border: 1px solid #ccc;
+    }
+
+    .card {
+        page-break-inside: avoid;
+        box-shadow: none;
+        border: 1px solid #ccc;
     }
 }
